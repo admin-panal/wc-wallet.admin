@@ -884,7 +884,9 @@
     });
 
     document.getElementById("closeVerifyModal").addEventListener("click", () => {
-;
+const m = document.getElementById("verifyModal");
+  if (m) { m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); }
+  setMsg("verifyMsg", "");
     });
 
     document.getElementById("verifyForm").addEventListener("submit", (e) => {
