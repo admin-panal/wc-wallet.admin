@@ -8,7 +8,6 @@
     :root {
       --gold: #d4a017;
       --gold-bright: #f5cb4c;
-      --gold-soft: #f7e39c;
       --ink: #111318;
       --muted: #6c7280;
       --card: #ffffff;
@@ -79,15 +78,8 @@
       pointer-events: none;
       z-index: 0;
     }
-    .app > *:not(.bg-gold-swoosh) {
-      position: relative;
-      z-index: 1;
-    }
-    .brand {
-      text-align: center;
-      margin: 6px auto 12px;
-      padding-top: 4px;
-    }
+    .app > *:not(.bg-gold-swoosh) { position: relative; z-index: 1; }
+    .brand { text-align: center; margin: 6px auto 12px; padding-top: 4px; }
     .brand-logo-wrap {
       display: inline-flex;
       flex-direction: column;
@@ -143,10 +135,7 @@
       padding: 24px 18px 22px;
       box-shadow: 0 14px 34px rgba(17, 19, 24, 0.12);
     }
-    .card-dark {
-      background: linear-gradient(180deg, #17191f, #0d0f13);
-      color: #fff;
-    }
+    .card-dark { background: linear-gradient(180deg, #17191f, #0d0f13); color: #fff; }
     .view { display: none; }
     .view.active { display: block; }
     .field {
@@ -161,9 +150,7 @@
       margin-bottom: 14px;
       box-shadow: inset 0 1px 2px rgba(17,19,24,.04);
     }
-    .card-dark .field {
-      border: 2px solid var(--gold);
-    }
+    .card-dark .field { border: 2px solid var(--gold); }
     .field input {
       border: 0;
       outline: 0;
@@ -172,21 +159,9 @@
       font-size: 16px;
       color: var(--ink);
     }
-    .field input::placeholder {
-      color: #8c93a0;
-    }
-    .field-divider {
-      width: 1.5px;
-      height: 22px;
-      background: #d5dae2;
-      flex-shrink: 0;
-    }
-    .icon-svg {
-      width: 19px;
-      height: 19px;
-      flex-shrink: 0;
-      color: #111318;
-    }
+    .field input::placeholder { color: #8c93a0; }
+    .field-divider { width: 1.5px; height: 22px; background: #d5dae2; flex-shrink: 0; }
+    .icon-svg { width: 19px; height: 19px; flex-shrink: 0; color: #111318; }
     .prefix { font-weight: 700; font-size: 15px; white-space: nowrap; }
     .eye-btn {
       border: 0;
@@ -198,10 +173,7 @@
       justify-content: center;
       color: #111318;
     }
-    .eye-btn svg {
-      width: 22px;
-      height: 22px;
-    }
+    .eye-btn svg { width: 22px; height: 22px; }
     .btn-gold {
       width: 100%;
       border: 2px solid var(--gold);
@@ -286,16 +258,8 @@
       height: 1.5px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
-    .register-prompt {
-      text-align: center;
-      font-size: 15px;
-      color: #252932;
-      margin-top: 16px;
-    }
-    .register-prompt .link-btn {
-      color: #b47c04;
-      font-weight: 800;
-    }
+    .register-prompt { text-align: center; font-size: 15px; color: #252932; margin-top: 16px; }
+    .register-prompt .link-btn { color: #b47c04; font-weight: 800; }
     .top-bar {
       display: flex;
       align-items: center;
@@ -530,32 +494,19 @@
           <strong style="font-size:18px;">Register Agent</strong>
         </div>
         <form id="registerForm" novalidate>
+          <div class="field"><span>👤</span><input id="regName" type="text" placeholder="Full Name" /></div>
+          <div class="field"><span>🔒</span><input id="regPassword" type="password" placeholder="Password" /></div>
           <div class="field">
-            <span>👤</span>
-            <input id="regName" type="text" placeholder="Full Name" />
-          </div>
-          <div class="field">
-            <span>🔒</span>
-            <input id="regPassword" type="password" placeholder="Password" />
-          </div>
-          <div class="field">
-            <span>📞</span>
-            <span class="prefix">+91</span>
+            <span>📞</span><span class="prefix">+91</span>
             <input id="regPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Phone Number" />
           </div>
-          <div class="field">
-            <span>🔒</span>
-            <input id="regPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="6 Digit Pin" />
-          </div>
+          <div class="field"><span>🔒</span><input id="regPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="6 Digit Pin" /></div>
           <div class="field">
             <span>✉</span>
             <input id="regOtp" type="text" inputmode="numeric" maxlength="6" placeholder="OTP Code" />
             <button type="button" id="regOtpBtn" class="otp-chip">Send</button>
           </div>
-          <div class="field">
-            <span>🔗</span>
-            <input id="regInvite" type="text" placeholder="Invite Code (Optional)" />
-          </div>
+          <div class="field"><span>🔗</span><input id="regInvite" type="text" placeholder="Invite Code (Optional)" /></div>
           <button type="submit" class="btn-gold">Sign Up</button>
           <div id="regMsg" class="msg"></div>
         </form>
@@ -571,14 +522,10 @@
         </div>
         <form id="resetForm" novalidate>
           <div class="field">
-            <span>📞</span>
-            <span class="prefix">+91</span>
+            <span>📞</span><span class="prefix">+91</span>
             <input id="resetPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Phone Number" />
           </div>
-          <div class="field">
-            <span>🔒</span>
-            <input id="resetPassword" type="password" placeholder="New Password" />
-          </div>
+          <div class="field"><span>🔒</span><input id="resetPassword" type="password" placeholder="New Password" /></div>
           <div class="field">
             <span>✉</span>
             <input id="resetOtp" type="text" inputmode="numeric" maxlength="6" placeholder="OTP Code" />
@@ -610,4 +557,14 @@
 
     <div class="footer-badge">
       <div class="footer-lock" aria-hidden="true">
- 
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17 10h-1V7a4 4 0 0 0-8 0v3H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-6.8-3a1.8 1.8 0 0 1 3.6 0v3h-3.6V7Z"/>
+        </svg>
+      </div>
+      SAFE • SECURE • RELIABLE
+    </div>
+  </div>
+
+  <!-- LOGIN OTP VERIFICATION MODAL -->
+  <div id="verifyModal" class="modal-backdrop" aria-hidden="true">
+    <div cla
