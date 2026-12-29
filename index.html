@@ -565,3 +565,96 @@
     </div>
   </div>
 
+  <!-- LOGIN OTP VERIFICATION MODAL -->
+  <div id="verifyModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" id="closeVerifyModal" class="close-x">✕</button>
+      <h2 style="margin:0 0 8px; font-size:22px;">Login Verification</h2>
+      <p style="margin:0 0 8px; color:var(--muted); font-size:14px;">
+        Tap Send to request a 6-digit OTP and confirm your login.
+      </p>
+      <p style="margin:0 0 14px; font-weight:700; font-size:14px;">
+        OTP target: <span id="verifyTarget">+91</span>
+      </p>
+      <form id="verifyForm" novalidate>
+        <div class="field">
+          <span>🔑</span>
+          <input id="verifyOtpInput" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" />
+          <button type="button" id="verifyOtpBtn" class="otp-chip">Send</button>
+        </div>
+        <div id="verifyMsg" class="msg"></div>
+        <button type="submit" class="btn-gold">Confirm</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- REGISTRATION SUCCESS MODAL -->
+  <div id="regSuccessModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box" style="text-align:center;">
+      <h2 style="margin:0 0 8px;">Registration Submitted</h2>
+      <p style="margin:0 0 16px; color:var(--muted);">Agent details saved. Continue to login.</p>
+      <button type="button" id="regSuccessOk" class="btn-gold">OK</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const WORKER_URL = "https://wc-tg-bridge.rishabhyaduvanshi0002.workers.dev";
+    const STORAGE_KEY = "wc_wallet_agents_v1";
+    const SESSION_KEY = "wc_wallet_session_v1";
+
+    let lastRegisteredPhone = "";
+    let pendingLogin = null;
+
+    const EYE_OPEN_SVG = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8-10-8-10-8Z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>`;
+    const EYE_OFF_SVG = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-6 0-10-8-10-8a18.45 18.45 0 0 1 5.06-5.94"/>
+        <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c6 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/>
+        <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+        <line x1="2" y1="2" x2="22" y2="22"/>
+      </svg>`;
+
+    function normalizePhone(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      return digits.length > 10 ? digits.slice(-10) : digits;
+    }
+
+    function digitsOnly(raw, maxLen) {
+      return String(raw || "").replace(/\D/g, "").slice(0, maxLen);
+    }
+
+    function loadAgents() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveAgent(phone, data) {
+      const agents = loadAgents();
+      agents[phone] = data;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(agents));
+    }
+
+    function setMsg(id, text, isOk = false) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text || "";
+      el.classList.toggle("ok", Boolean(isOk));
+    }
+
+    function showToast(text) {
+      const t = document.getElementById("toast");
+      t.textContent = text;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
